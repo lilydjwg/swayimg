@@ -292,8 +292,9 @@ static void on_pointer_motion(void* data, struct wl_pointer* wl_pointer,
     if (ctx.mouse.active) {
         const int dx = x - ctx.mouse.x;
         const int dy = y - ctx.mouse.y;
+        const double scale = (double) ctx.wnd.scale / FRACTION_SCALE_DEN;
         if (dx || dy) {
-            app_on_drag(dx, dy);
+            app_on_drag(dx * scale, dy * scale);
         }
     }
 
