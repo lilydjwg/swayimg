@@ -53,10 +53,10 @@ enum image_status decode_jpeg(struct imgdata* img, const uint8_t* data,
     jpeg_create_decompress(&jpg);
     jpeg_mem_src(&jpg, data, size);
     jpeg_read_header(&jpg, TRUE);
-    jpeg_start_decompress(&jpg);
 #ifdef LIBJPEG_TURBO_VERSION
     jpg.out_color_space = JCS_EXT_BGRA;
 #endif // LIBJPEG_TURBO_VERSION
+    jpeg_start_decompress(&jpg);
 
     pm = image_alloc_frame(img, pixmap_xrgb, jpg.output_width,
                            jpg.output_height);
